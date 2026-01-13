@@ -1,0 +1,28 @@
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir               = ./demoCA              # 数据库目录
+database          = $dir/index.txt       # 账本文件
+new_certs_dir     = $dir/newcerts        # 备份目录
+serial            = $dir/serial          # 序列号文件
+
+# 根证书和私钥的位置 (引用我们之前生成的)
+certificate       = ./root_ca.crt
+private_key       = ./root_ca.key
+
+default_days      = 365
+default_md        = sm3                   # 强制用国密哈希
+
+# 【修复点】指定 CRL 黑名单的有效期为 30 天
+default_crl_days  = 30
+policy            = policy_anything       # 宽松策略，不强制检查字段
+
+[ policy_anything ]
+countryName             = optional
+stateOrProvinceName     = optional
+localityName            = optional
+organizationName        = optional
+organizationalUnitName  = optional
+commonName              = supplied
+emailAddress            = optional

@@ -1,0 +1,29 @@
+[ req ]
+distinguished_name = req_distinguished_name
+req_extensions     = v3_req
+
+[ req_distinguished_name ]
+countryName = Country Name (2 letter code)
+countryName_default = CN
+stateOrProvinceName = State or Province Name
+stateOrProvinceName_default = Beijing
+organizationName = Organization Name
+organizationName_default = GmSSL-Lab
+commonName = Common Name (e.g. server FQDN)
+commonName_default = localhost
+
+[ v3_req ]
+basicConstraints = CA:FALSE
+keyUsage = nonRepudiation, digitalSignature, keyEncipherment
+
+[ v3_ca ]
+basicConstraints = CA:TRUE
+keyUsage = critical, digitalSignature, keyCertSign, cRLSign
+
+[ v3_sign ]
+basicConstraints = CA:FALSE
+keyUsage = critical, digitalSignature, nonRepudiation
+
+[ v3_enc ]
+basicConstraints = CA:FALSE
+keyUsage = critical, keyEncipherment, dataEncipherment
